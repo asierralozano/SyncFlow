@@ -1,0 +1,49 @@
+quick_actions:
+  # Get all versions of the selected shot from any department
+  - name: "All versions of this shot"
+    description: "Get all versions of the selected shot, any department"
+    icon: "shot"
+    filters:
+      - field: "entity"
+        operator: "is"
+        value: "{shot}"
+
+  # Get latest version from other departments for the same shot
+  - name: "Other departments (same shot)"
+    description: "Get latest version of this shot from other departments"
+    icon: "departments"
+    filters:
+      - field: "entity"
+        operator: "is"
+        value: "{shot}"
+      - field: "sg_task"
+        operator: "is_not"
+        value: "{task}"
+    sort:
+      - field: "created_at"
+        direction: "desc"
+    limit: 1
+
+  # Get approved versions from adjacent shots (±2)
+  - name: "Adjacent shots (approved)"
+    description: "Get approved versions of ±2 shots"
+    icon: "continuity"
+    filters:
+      - field: "entity.Shot.code"
+        operator: "in"
+        value: "{adjacent_shots:2}"
+      - field: "sg_status_list"
+        operator: "is"
+        value: "apr"
+
+  # Get all latest approved versions in the current sequence
+  - name: "Latest approved (this sequence)"
+    description: "All latest approved versions in the sequence"
+    icon: "sequence"
+    filters:
+      - field: "entity.Shot.sg_sequence"
+        operator: "is"
+        value: "{sequence}"
+      - field: "sg_status_list"
+        operator: "is"
+        value: "apr"

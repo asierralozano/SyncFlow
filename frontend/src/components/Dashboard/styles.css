@@ -1,0 +1,114 @@
+/**
+ * Dashboard Styles
+ *
+ * Three-panel layout for the main application dashboard
+ */
+
+.dashboard {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.dashboard-panels {
+  display: grid;
+  grid-template-columns: 300px 1fr 280px;
+  gap: 1rem;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.dashboard-panel {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.dashboard-panel-left {
+  min-width: 280px;
+}
+
+.dashboard-panel-center {
+  min-width: 400px;
+}
+
+.dashboard-panel-right {
+  min-width: 260px;
+}
+
+/* Responsive Layout */
+
+/* Large screens (1400px+) - more space for center panel */
+@media (min-width: 1400px) {
+  .dashboard-panels {
+    grid-template-columns: 320px 1fr 300px;
+  }
+}
+
+/* Medium screens (1024px - 1280px) - adjust panel widths */
+@media (max-width: 1280px) {
+  .dashboard-panels {
+    grid-template-columns: 280px 1fr 260px;
+  }
+}
+
+/* Tablet landscape (768px - 1024px) - two column layout */
+@media (max-width: 1024px) {
+  .dashboard-panels {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto 1fr;
+    gap: 0.75rem;
+  }
+
+  .dashboard-panel-left {
+    grid-column: 1 / -1;
+    max-height: 300px;
+  }
+
+  .dashboard-panel-center {
+    grid-column: 1;
+    min-width: 0;
+  }
+
+  .dashboard-panel-right {
+    grid-column: 2;
+    min-width: 0;
+  }
+}
+
+/* Tablet portrait and mobile (max 768px) - single column */
+@media (max-width: 768px) {
+  .dashboard-panels {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto 1fr;
+    gap: 0.5rem;
+  }
+
+  .dashboard-panel-left,
+  .dashboard-panel-center,
+  .dashboard-panel-right {
+    grid-column: 1;
+    min-width: 0;
+  }
+
+  .dashboard-panel-left {
+    max-height: 250px;
+  }
+
+  .dashboard-panel-right {
+    order: -1; /* Move quick actions above review panel */
+  }
+}
+
+/* Light mode */
+@media (prefers-color-scheme: light) {
+  .dashboard-panel {
+    background: rgba(0, 0, 0, 0.02);
+    border: 1px solid rgba(0, 0, 0, 0.1);
+  }
+}

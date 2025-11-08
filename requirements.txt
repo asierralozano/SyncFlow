@@ -1,0 +1,23 @@
+# FastAPI and dependencies
+fastapi==0.109.0
+uvicorn[standard]==0.27.0
+pydantic==2.5.3
+pydantic-settings==2.1.0
+
+# Environment variables
+python-dotenv==1.0.0
+
+# Flow Production Tracking (ShotGrid)
+git+https://github.com/shotgunsoftware/python-api.git@v3.3.5#egg=shotgun-api3
+
+# SyncSketch
+syncsketch==1.0.8.8
+
+# YAML parsing
+pyyaml==6.0.1
+
+# HTTP client
+httpx==0.26.0
+
+# CORS
+python-multipart==0.0.6

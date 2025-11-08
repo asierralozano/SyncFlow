@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python3 -m py_compile:*)",
+      "Bash(npm create:*)",
+      "Bash(npm install)",
+      "Bash(source:*)",
+      "Bash(timeout 10 uvicorn:*)",
+      "Bash(python:*)",
+      "Bash(uvicorn:*)",
+      "mcp__chrome-devtools__take_snapshot",
+      "mcp__chrome-devtools__navigate_page",
+      "mcp__chrome-devtools__take_screenshot",
+      "Bash(git add:*)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}
